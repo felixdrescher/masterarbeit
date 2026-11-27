@@ -1,0 +1,96 @@
+%*******************************************************************************
+% preamble.tex — Packages, Layout Extensions, and Custom Macros
+% Layered cleanly on top of SEpaper.cls (which already loads scrartcl,
+% palatino, geometry, babel, inputenc, fontenc, titling, booktabs, xcolor,
+% and biblatex).
+%*******************************************************************************
+
+% --- Graphics & Figures -------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% --- Mathematics & Theorems ---------------------------------------------------
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+% --- Typography, Quotes & Lists -----------------------------------------------
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{enumitem}
+
+% --- Tables (booktabs already loaded by SEpaper.cls) --------------------------
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+
+% --- Acronyms & Abbreviations -------------------------------------------------
+% Add `printonlyused` if you want only acronyms cited in text to appear in the list:
+\usepackage[nohyperlinks]{acronym}
+
+% --- Code, Schemas & Queries (\lstinputlisting{listings/...}) -----------------
+\usepackage{listings}
+
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{coderule}{RGB}{220,224,230}
+\definecolor{codecomment}{RGB}{106,115,125}
+\definecolor{codekeyword}{RGB}{0,92,197}
+\definecolor{codestring}{RGB}{3,47,98}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{coderule},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekeyword}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numbers=left,
+  numberstyle=\tiny\color{codecomment},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+    {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+}
+
+\lstdefinelanguage{JSON}{
+  morestring=[b]",
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morekeywords={true,false,null},
+  sensitive=true
+}
+
+\lstdefinelanguage{YAML}{
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]',
+  morekeywords={true,false,null,yes,no},
+  sensitive=false
+}
+
+% --- URLs, Hyperlinks & Smart Cross-References --------------------------------
+% Keep hyperref near the end, followed only by cleveref.
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% --- Drafting Helper Macros ---------------------------------------------------
+% Redefine to empty before final submission: \newcommand{\todo}[1]{}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}

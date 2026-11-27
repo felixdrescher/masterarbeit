@@ -1,0 +1,47 @@
+# Out-of-tree LaTeX build directory
+latex/build/
+latex/aux/
+latex/out/
+
+# Stray LaTeX auxiliary / temporary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+
+# Acronyms & glossaries
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+
+# Minted / listings cache
+_minted*/
+
+# Editor & OS files
+*.kate-swp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
