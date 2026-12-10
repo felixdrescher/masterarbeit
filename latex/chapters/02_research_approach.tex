@@ -6,33 +6,33 @@
 
 \subsection{Design Science Research Process}
 \label{sec:dsrp}
-Choosing a suitable research approach for a research project like this can yield more consistent
-and systematic results. For this master's thesis, the \acf{DSRP} was chosen as research approach.
+Selecting an appropriate research methodology helps ensure consistent and systematic results. For
+this master's thesis, the \ac{DSRP} was chosen as the guiding research approach.
 
-\ac{IS} is inherently an applied discipline that seeks to solve problems at the intersection of
+The \ac{IS} discipline is inherently applied and seeks to solve problems at the intersection of
 information technology and organizations. However, traditional \ac{IS} research has predominantly
 relied on descriptive, explanatory, or interpretive paradigms borrowed from the natural and social
-sciences. While these approaches yield valuable insights, they often lack direct applicability to
+sciences. While these paradigms yield valuable insights, they often lack direct applicability to
 professional practice. \ac{DSR} bridges this gap by introducing design as the act of creating
-explicitly applicable solutions (artifacts) to solve real-world problems. To address the historical
-lack of a standardized methodology for conducting and evaluating \ac{DSR} in \ac{IS}, Peffers et
+explicitly applicable artifacts to solve real-world problems. To address the historical lack of a
+standardized methodology for conducting and evaluating \ac{DSR} in \ac{IS}, Peffers et
 al.~\cite{peffers_et_al_2020} developed the \ac{DSRP} model to satisfy three core objectives:
-aligning with design science research in other disciplines (such as engineering), providing a
-nominal, step-by-step process for executing research, and offering a mental model for presenting
-and evaluating \ac{DSR} results.
+aligning with \ac{DSR} in other disciplines (such as engineering), providing a nominal,
+step-by-step process for executing research, and offering a mental model for presenting and
+evaluating \ac{DSR} results.
 
-This step-by-step process involves the 6 following subsequent steps~\cite{peffers_et_al_2020}:
+This step-by-step process comprises the following six sequential steps~\cite{peffers_et_al_2020}:
 
 \begin{enumerate}[itemsep=0pt]
     \item \textbf{Problem Identification and Motivation}: Defining the specific research problem
-    and justifying the value of a solution. Clear problem definition helps atomize complexity,
+    and justifying the value of a solution. Clear problem definition helps decompose complexity,
     while justification motivates both researchers and audiences to accept the results.
 
     \item \textbf{Objectives of a Solution}: Inferring the quantitative or qualitative objectives
-    of a solution directly from the problem definition, which requires some degree of knowledge
-    about current solutions and their efficacy, if there are any.
+    of a solution directly from the problem definition, which requires knowledge of existing
+    solutions and their efficacy, where applicable.
 
-    \item \textbf{Design and Development}: Creating the actual artifact, which can broadly include
+    \item \textbf{Design and Development}: Creating the actual artifact, which may take the form of
     constructs, models, methods, or instantiations (software prototypes). This step determines the
     artifact's architecture and functionality using relevant theoretical knowledge.
 
@@ -40,104 +40,105 @@ This step-by-step process involves the 6 following subsequent steps~\cite{peffer
     problem through experimentation, simulation, case studies, or proof.
 
     \item \textbf{Evaluation}: Observing and measuring how well the artifact supports a solution by
-    comparing its observed performance against the solution objectives defined in Step 2. Depending
-    on the evaluation results, researchers can choose to iterate back to Step 3 to refine the
-    artifact.
+    comparing its observed performance against the solution objectives defined in Step~2. Depending
+    on the evaluation results, researchers may iterate back to Step~3 to refine the artifact.
 
     \item \textbf{Communication}: Communicating the problem, its importance, the novelty and
     utility of the artifact, its design rigor, and its effectiveness to academic researchers and
     practicing professionals.
 \end{enumerate}
 
-The last step can be done by utilizing the whole six-step process to structure the research
-publication and end it with a Discussion and Conclusion~\cite{peffers_et_al_2020}. As the main goal
-of this thesis is to construct and evaluate a concrete artifact in form of an \ac{KBRS} which
-addresses a research gap, \ac{DSRP} is a suitable model for structuring it. Also, instead of being
-a strictly subsequent, 'waterfall'-like process model, \ac{DSRP} allows for continuous refinement
-of the software through evaluation and feedback, ensuring that the final output is robust and
-practically applicable~\cite{peffers_et_al_2020}.
+The final step can be realized by using the six-step process to structure the research publication
+and concluding with a discussion and conclusion~\cite{peffers_et_al_2020}. Because the primary goal
+of this thesis is to construct and evaluate a concrete artifact in the form of a \ac{KBRS} that
+addresses an identified research gap, the \ac{DSRP} provides a suitable structural framework.
+Furthermore, rather than being a strictly sequential, \enquote{waterfall}-like process model, the
+\ac{DSRP} supports continuous refinement of the software through evaluation and feedback, ensuring
+that the final output is robust and practically applicable~\cite{peffers_et_al_2020}.
 
 \subsection{Methodological Design and Evaluation Strategy}
 \label{sec:methodological_design}
-In response to the core methodological challenges of a \ac{KBRS}, the following subsections shed
-light on architectural knowledge sources, strategies for assessing their impacts on \acp{QA}, the
-recommendation algorithm, and the evaluation strategy.
+In response to the core methodological challenges of developing a \ac{KBRS}, the remainder of this
+section outlines the architectural knowledge sources, the strategies for assessing their impacts on
+\acp{QA}, the recommendation algorithm, and the evaluation strategy.
 
-\subsubsection{Potential sources for the architectural Knowledge Base}
+\subsubsection{Potential Sources for the Architectural Knowledge Base}
 \label{sec:kb_sources}
 The \ac{KB} requires two distinct types of validated knowledge: (1) a standardized taxonomy of
-4-dimensional sustainability \acp{QA} and (2) empirically or theoretically grounded mappings
+four-dimensional sustainability \acp{QA} and (2) empirically or theoretically grounded mappings
 between architectural measures and those \acp{QA}. The former can be gathered from the
 \ac{SAF}-Toolkit itself~\cite{fatima_et_al_2024, fatima_et_al_2025, lago_et_al_2024,
-funke_&_lago_2025} and the \ac{SQModel} template from the \ac{SAF} github
-repository~\cite{saf_toolkit_github_2026} which includes \acp{QA} based on the ISO/IEC 25010, but
-in accordance to an older version of the standard from 2010. Furthermore, a recent study by
-Daneshkia and Lago~\cite{daneshkia_&_lago_2026} specifically concentrates on the \ac{SQModel} and
-provides empirically grounded data as well as a mapping on the most recent ISO/IEC 25010
-standard~\cite{iso25010_2023} which could also help with the decision on which \acp{QA} to be part
-of the taxonomy.
+funke_&_lago_2025} and the \ac{SQModel} template in the \ac{SAF} GitHub
+repository~\cite{saf_toolkit_github_2026}, which defines \acp{QA} based on an earlier 2010 edition
+of ISO/IEC 25010. Furthermore, a recent study by Daneshkia and Lago~\cite{daneshkia_&_lago_2026}
+focuses specifically on the \ac{SQModel} and provides empirically grounded data together with a
+mapping to the latest ISO/IEC 25010 standard~\cite{iso25010_2023}, which can also inform the
+selection of \acp{QA} to include in the taxonomy.
 
-The latter will be drawn from well-established literature on \ac{SA} and design patterns. For
-instance, \textit{Software Architecture in Practice} by Bass, Clements, and
+The latter type of knowledge is drawn from well-established literature on \ac{SA} and design
+patterns. For instance, \textit{Software Architecture in Practice} by Bass, Clements, and
 Kazman~\cite{bass_clements_kazman_2021} examines a broad spectrum of \acp{QA}, detailing
-architectural tactics, supporting patterns, and their associated trade-offs. Where the terminology
-differs, the \acp{QA} discussed in this work can be aligned with the taxonomy adopted in this
+architectural tactics, supporting patterns, and their associated trade-offs. Where terminology
+differs, the \acp{QA} discussed in that work can be aligned with the taxonomy adopted in this
 master's thesis, allowing the documented impacts to be systematically modeled within the \ac{KB} of
-the \ac{RS}. Impacts which cannot be modeled from the literature can be evaluated and if ambiguous,
-be modeled as undecided.
+the \ac{RS}. Impacts that cannot be derived from the literature can be assessed separately and, if
+ambiguous, modeled as undecided.
 
-Another valuable source is the five-volume book series: \textit{Pattern Oriented Software
-Architecture (POSA)}, of which Volume~1~\cite{posa_vol1_1996} and Volume~3~\cite{posa_vol3_2004}
+Another valuable source is the five-volume book series \textit{Pattern-Oriented Software
+Architecture} (POSA), of which Volume~1~\cite{posa_vol1_1996} and Volume~3~\cite{posa_vol3_2004}
 are particularly relevant. While Volume~1~\cite{posa_vol1_1996} introduces foundational
 architectural patterns (such as Model-View-Controller and Publisher-Subscriber),
 Volume~3~\cite{posa_vol3_2004} extends this repertoire with patterns specifically targeting
 efficient resource management. Because both volumes explicitly outline the consequences of each
-pattern on various \acp{QA}, they enable a structured mapping and integration into the \ac{KB}
-comparable to~\cite{bass_clements_kazman_2021}. Complementing Volume~3 of the POSA
-series~\cite{posa_vol3_2004}, the official catalog of the \ac{GSF} provides peer-reviewed patterns
-and concrete measures aimed at reducing software resource utilization and, consequently, carbon
-emissions~\cite{green_software_foundation}.
+pattern for various \acp{QA}, they enable structured mapping and integration into the \ac{KB}
+comparable to Bass, Clements, and Kazman~\cite{bass_clements_kazman_2021}. Complementing Volume~3
+of the POSA series~\cite{posa_vol3_2004}, the official catalog of the \ac{GSF} provides
+peer-reviewed patterns and concrete measures aimed at reducing software resource utilization and,
+consequently, carbon emissions~\cite{green_software_foundation}.
 
-If these sources do not suffice in order to build a saturated \ac{KB}, there are many other books
-providing knowledge on architectural tactics and patterns or support of certain \acp{QA} (e.g.
-chapter 12 of~\cite{sa_book_taylor_et_al_2009}, or~\cite{fowler_2002} who gathers and presents many
-different patterns and architecture styles for enterprise applications, although lacking a strict
-reference to impacts on \acp{QA}).
+If these sources do not suffice to build a saturated \ac{KB}, additional reference works provide
+knowledge on architectural tactics, patterns, and their support for specific \acp{QA} (e.g.,
+Chapter~12 of Taylor et al.~\cite{sa_book_taylor_et_al_2009}, or Fowler~\cite{fowler_2002}, who
+compiles a wide range of enterprise application patterns and architectural styles, albeit without a
+strict mapping of their impacts on \acp{QA}).
 
-Additionally, technologies for a certain design option (e.g. 'relational database') can be
-retrieved from \textit{DBPedia} using SPARQL similar to how its done by~\cite{bhat_et_al_2017}.
-This way, the abstract architecture knowledge - which has more of a timeless character - comes from
-peer-reviewed and trustful literature sources while the underlying implementations and technologies
-- which can change over time much quicker - will be retrieved dynamically to remain up-to-date.
+Additionally, concrete technologies for a given design option (e.g., \enquote{relational database})
+can be retrieved from \textit{DBpedia} via SPARQL, similar to the approach of Bhat et
+al.~\cite{bhat_et_al_2017}. In this way, abstract architectural knowledge---which has a more
+timeless character---originates from peer-reviewed, trustworthy literature sources, whereas
+underlying implementations and technologies---which evolve much more rapidly---are retrieved
+dynamically to remain up to date.
 
 To establish explicit, traceable links between architectural or technological measures and the
 \ac{QA} taxonomy, the \ac{KB} can adopt a three-level hierarchy inspired by Brandner \&
-Weinreich~\cite{brandner_&_weinreich_2019}: (1) design spaces - defined as ``areas of a software
-system in which design decisions can be made''~\cite{brandner_&_weinreich_2019}, (2) potential
-design options within those areas, and (3) concrete technologies. Within the \ac{KB},
-\textit{decision models} can be used to describe these design spaces and capture how individual
-options impact the \ac{QA} taxonomy~\cite{brandner_&_weinreich_2019, grace_et_al_2016}. Because the
-\ac{QA} taxonomy already incorporates the dimensional mappings of the reusable
+Weinreich~\cite{brandner_&_weinreich_2019}: (1) design spaces---defined as \enquote{areas of a
+software system in which design decisions can be made}~\cite{brandner_&_weinreich_2019}, (2)
+potential design options within those areas, and (3) concrete technologies. Within the \ac{KB},
+\textit{decision models} can describe these design spaces and capture how individual options impact
+the \ac{QA} taxonomy~\cite{brandner_&_weinreich_2019, grace_et_al_2016}. Because the \ac{QA}
+taxonomy already incorporates the dimensional mappings of the reusable
 \ac{SQModel}~\cite{saf_toolkit_github_2026}, the impacts and trade-offs of specific design options
 across all four sustainability dimensions become directly visible.
 
+\subsubsection{Recommendation Logic}
+\label{sec:recommendation_logic}
 The algorithm of the \ac{RS} follows a structured, multi-step logic: first, user inputs are used to
 identify the relevant design space for the software under consideration. Possible design options
 within that design space are then retrieved from the \ac{KB} and ranked according to their
 \ac{SIS}~\cite{fatima_et_al_2025}, which is calculated from user-elicited priority values and the
 impact values stored in the corresponding decision models. For design options involving concrete
 technologies, suitable candidates can be dynamically retrieved and filtered from DBpedia (or
-another appropriate open-source KB providing such information) and subsequently ranked by
+another appropriate open-source \ac{KB} providing such information) and subsequently ranked by
 relevance.
 
-\subsubsection{Evaluation strategy}
+\subsubsection{Evaluation Strategy}
 \label{sec:evaluation_strategy}
-As completeness across the entire field of software engineering is an unattainable goal, in this
-master's thesis, completeness and correctness are defined relative to an explicitly bounded scope:
-although numerous sources document \ac{SA} measures, this thesis commits to a limited subset of
-references. Within these boundaries, completeness means that all relevant architectural measures
-and their impacts on \acp{QA} from the chosen baseline sources are systematically captured in the
-\ac{KB} and therefore are not omitted from the recommendation process.
+Because completeness across the entire field of software engineering is unattainable within the
+scope of a master's thesis, completeness and correctness are defined relative to an explicitly
+bounded scope: although numerous sources document \ac{SA} measures, this thesis commits to a
+selected subset of established references. Within these boundaries, completeness means that all
+relevant architectural measures and their impacts on \acp{QA} from the chosen baseline sources are
+systematically captured in the \ac{KB} and are not omitted from the recommendation process.
 
 Building on this bounded \ac{KB}, the evaluation strategy separates internal consistency from
 external validity. As a necessary baseline during development, internal consistency is verified
@@ -145,13 +146,13 @@ through systematic unit testing. A suite of predefined domain test cases with th
 expected outcomes is specified, covering a range of inputs that map to different design spaces,
 design options, and priority profiles. Automated unit tests then verify that the filtering rules,
 the \ac{SIS} scoring calculations, and the identified sustainability trade-offs behave
-deterministically, accurately reflect the modeled \ac{KB}, and ensure that the recommendation
-process works as intended.
+deterministically, accurately reflect the modeled \ac{KB}, and confirm that the recommendation
+process operates as intended.
 
 Beyond internal verification, external validity is assessed by comparing the system's
 recommendations against published \ac{SAF} case studies~\cite{funke_&_lago_2025, fatima_et_al_2025,
 fatima_et_al_2024} (e.g., containerized vs.\ serverless architectures~\cite{fatima_et_al_2025}). By
 feeding the architectural drivers and contexts of these documented cases into the \ac{RS}, the
 generated outputs can be evaluated for alignment with external scenarios in which experienced
-architects — guided by researchers — assessed sustainability impacts using their domain
-expertise rather than a shared \ac{KB}.
+architects---guided by researchers---assessed sustainability impacts using their domain expertise
+rather than a shared \ac{KB}.
