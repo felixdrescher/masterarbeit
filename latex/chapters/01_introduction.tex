@@ -6,108 +6,113 @@
 
 \subsection{Motivation}
 \label{sec:motivation}
-Modern society is increasingly relying on complex, large-scale software-intensive systems operating
-in environments of continuous change and constant availability~\cite{venters_et_al_2023}, which is
-accompanied by larger amounts of memory and CPU-usage~\cite{venters_et_al_2018}, further driven by
-the growing demand for integration of \ac{AI} and \acp{LLM} into those systems, substantially
-increasing their sustainability impact~\cite{cruz_et_al_2025}, ranging from high data center energy
-demands to hardware depletion and carbon emissions~\cite{funke_&_lago_2025, lago_et_al_2024}.
+Modern society increasingly relies on complex, large-scale, software-intensive systems operating in
+environments characterized by continuous change and constant
+availability~\cite{venters_et_al_2023}. This reliance is accompanied by higher memory and CPU
+usage~\cite{venters_et_al_2018} and is further accelerated by the growing demand to integrate
+\ac{AI} and \acp{LLM} into such systems, substantially increasing their sustainability
+impact~\cite{cruz_et_al_2025}---from high data center energy demands to hardware depletion and
+carbon emissions~\cite{funke_&_lago_2025, lago_et_al_2024}.
 
-Concurrently, software companies face rising regulatory pressure, such as the European Union's
-Corporate Sustainability Reporting Directive (CSRD) and the Energy Efficiency Directive for Data
-Centers as well as the EU AI Act which mandate that organizations evaluate, report, and
-continuously optimize the sustainability footprint of their software
-systems~\cite{hummel_&_jobst_2024, funke_&_lago_2025, eu_ai_act_2024}. As a result, incorporating
-sustainability into software engineering is no longer an optional consideration, but a critical
-imperative for long-term existence of software products~\cite{lago_et_al_2024}.
+Concurrently, software companies face mounting regulatory pressure, including the European Union's
+Corporate Sustainability Reporting Directive (CSRD), the Energy Efficiency Directive for Data
+Centers, and the EU AI Act, which mandate that organizations evaluate, report, and continuously
+optimize the sustainability footprint of their software systems~\cite{hummel_&_jobst_2024,
+funke_&_lago_2025, eu_ai_act_2024}. As a result, incorporating sustainability into software
+engineering is no longer an optional consideration, but a critical imperative for the long-term
+existence of software products~\cite{lago_et_al_2024}.
 
-To address this imperative, researchers argue that sustainability, defined as the “capacity to
-endure” and to “preserve the function of a system over an extended period of
-time”~\cite{lago_et_al_2015}, must be treated as a \ac{QA} or non-functional requirement of
-\ac{SA} itself~\cite{venters_et_al_2018}, which can only be sufficiently done by taking into
-account all four dimensions (social, technical, economic, environmental) of sustainability, which
-themselves are supported or not supported by common \acp{QA} like scalability or
+To address this imperative, researchers argue that sustainability---defined as the
+\enquote{capacity to endure} and to \enquote{preserve the function of a system over an extended
+period of time}~\cite{lago_et_al_2015}---must be treated as a \ac{QA} or non-functional requirement
+of \ac{SA} itself~\cite{venters_et_al_2018}. Doing so adequately requires accounting for all four
+dimensions of sustainability (social, technical, economic, and environmental), which are in turn
+supported or undermined by conventional \acp{QA} such as scalability or
 availability~\cite{lago_et_al_2015}.
 
-To operationalize this 4-dimensional perspective during the \ac{SA} phase, Patricia Lago along with
-other researchers developed the \ac{SAF}-Toolkit~\cite{lago_et_al_2024} which includes qualitative
-as well as quantitative instruments to map design concerns, categorize them into common \acp{QA}
-and capture inter- and intra-dimensional sustainability trade-offs between those regarding
-different design choices or scenarios. Complementing these, the \ac{SIS} applies a risk- and
-importance-weighted sum model to calculate a quantitative impact score for competing design
-options~\cite{fatima_et_al_2024, fatima_et_al_2025}. Together, these instruments can be used to
-make visible how architectural choices, which mainly can be described with technical \acp{QA},
-propagate positive or negative effects across economic, environmental, and social dimensions.
+To operationalize this four-dimensional perspective during the \ac{SA} phase, Lago and colleagues
+developed the \ac{SAF}-Toolkit~\cite{lago_et_al_2024}, which combines qualitative and quantitative
+instruments to map design concerns, categorize them into common \acp{QA}, and capture inter- and
+intra-dimensional trade-offs between the four sustainability dimensions across alternative design
+choices or scenarios. Complementing these instruments, the \ac{SIS} applies a risk- and
+importance-weighted sum model to compute a quantitative impact score for competing design
+options~\cite{fatima_et_al_2024, fatima_et_al_2025}. Together, these instruments make visible how
+architectural choices---which are primarily expressed through technical \acp{QA}---propagate
+positive or negative effects across economic, environmental, and social sustainability dimensions.
 
-Also, a focus the evaluation of sustainability impacts of software to \ac{SA} in its earliest
-phases in contrast to looking at the problem at a high level (e.g., programming) later in the
-software's life-cycle, is proposed by the literature~\cite{roher_&_richardson_2013, lago_et_al_2024,
-heldal_et_al_2023, andrikopoulos_et_al_2022}. However, existing work regarding the \ac{SAF} is
-primarily focused on concrete, ongoing (industrial) projects where the researchers directly guide
-software architects through the processes and tools of the \ac{SAF}~\cite{lago_et_al_2024,
+Furthermore, the literature advocates focusing the evaluation of software sustainability impacts on
+\ac{SA} in its earliest phases, rather than addressing the problem at the implementation level
+(e.g., programming) later in the software life cycle~\cite{roher_&_richardson_2013, lago_et_al_2024,
+heldal_et_al_2023, andrikopoulos_et_al_2022}. However, existing work on the \ac{SAF} focuses
+primarily on specific, ongoing industrial projects in which researchers directly guide software
+architects through the processes and tools of the \ac{SAF}~\cite{lago_et_al_2024,
 fatima_et_al_2024, fatima_et_al_2025, funke_&_lago_2025}. When applying these tools to more general
-problems - such as evaluating reference architectures for sustainability or choosing a \ac{SA} for
-a new software as sustainable as possible right away - several challenges emerge.
+problems---such as evaluating reference architectures for sustainability or selecting an \ac{SA}
+for new software that is as sustainable as possible from the outset---several challenges emerge.
 
-\subsection{Problem identification}
+
+\subsection{Problem Identification}
 \label{sec:problem_identification}
-First, although the different tools of the \ac{SAF} come with a checklist and other guiding
-instruments which showed to be helpful for some practitioners~\cite{lago_et_al_2024}, manually
-filling out excel sheets, fine-tuning diagrams as well as calculating and comparing scores for the
-comparison of many different design decisions might lead to other practitioners being reluctant
-about their usage due to time-constraints: not only will the time used for sustainability
-assessment be lacking elsewhere, also the costs for this task will increase.
+First, although the tools of the \ac{SAF} include checklists and other guiding instruments that
+have proven helpful to some practitioners~\cite{lago_et_al_2024}, manually completing Excel
+spreadsheets, refining diagrams, and calculating and comparing scores across numerous design
+decisions could deter other practitioners under tight time constraints. Not only does the time
+invested in sustainability assessment divert effort from other tasks, but it also increases project
+costs.
 
-Second, while the SAF-Toolkit provides a reusable \ac{SQModel} grounded in ISO/IEC
-25010~\cite{iso25010_2023} and empirical case studies~\cite{lago_et_al_2024}, the individual
-studies done by Lago and other researchers frequently adapt the \ac{QA} set ad hoc and project
-specific. To enable repeatable, comparable architectural recommendations, a fixed baseline taxonomy
-of \acp{QA} — explicitly mapped to all four sustainability dimensions — is required, from which
-\acp{QA} not relevant for an abstract \ac{SA} can be weighted down or excluded dynamically.
+Second, while the \ac{SAF}-Toolkit provides a reusable \ac{SQModel} grounded in ISO/IEC
+25010~\cite{iso25010_2023} and empirical case studies~\cite{lago_et_al_2024}, individual studies by
+Lago and colleagues frequently adapt their set of \acp{QA} in an ad hoc, project-specific manner. To
+enable repeatable and comparable architectural recommendations, a fixed baseline taxonomy of
+\acp{QA}---explicitly mapped to all four sustainability dimensions---is required, from which
+\acp{QA} that are not relevant to an abstract \ac{SA} can be weighted down or excluded dynamically.
 
-Also, calculating \ac{SIS} requires prioritizing \acp{QA} according to a risk and importance-based
-survey answered by practitioners in a brainstorming together with
-researchers~\cite{fatima_et_al_2025}; however, because risk and importance profiles are inherently
-specific to individual projects and stakeholders, no universal set of priorities can be assigned to
-abstract design options, and therefore need to stay variable.
+In addition, calculating the \ac{SIS} normally requires prioritizing \acp{QA} via a risk- and
+importance-based survey completed by practitioners in brainstorming sessions with
+researchers~\cite{fatima_et_al_2025}. However, because risk and importance profiles are inherently
+specific to individual projects and stakeholders, no universal set of priorities should be assigned
+to abstract design options; instead, these priorities must remain variable.
 
-In addition to that, mapping trade-offs solely based on high-level requirement categories is an
-over-simplification. For instance, assuming a negative impact between security and performance
-efficiency might sound reasonable at first but while security mechanisms like cryptography lead to
-overhead and can severely impair latency, other measures like the principle of least privilege
-typically don't mean any harm to a software's runtime-behavior. While Fatima et
-al.~\cite{fatima_et_al_2024} compare the scores of different design choices, in the newest version
-even against a theoretical optimum score~\cite{fatima_et_al_2025}, teams without researchers
-guidance or an experienced architect might struggle with even identifying relevant choices.
+Moreover, mapping trade-offs solely on the basis of high-level requirement categories is an
+oversimplification. For instance, assuming a general negative relationship between security and
+performance efficiency may seem reasonable at first glance; yet while security mechanisms such as
+cryptography introduce overhead and can severely impair latency, other measures such as the
+principle of least privilege typically do not negatively affect runtime behavior. Although Fatima
+et al.~\cite{fatima_et_al_2024} compare the scores of competing design choices---and in their most
+recent work even evaluate them against a theoretical optimum score~\cite{fatima_et_al_2025}---teams
+without researcher guidance or an experienced architect may struggle even to identify relevant
+design choices.
 
-This leads to the important point that evaluating sustainability trade-offs requires extensive
-knowledge about how specific technology choices (e.g., programming languages, frameworks, database
-paradigms, or architectural styles) support or degrade specific \acp{QA}. Because small and
-medium-sized development companies frequently lack experienced software
-architects~\cite{marinho_et_al_2021}, conducting sustainability evaluation without guidance might
-lead to dead ends or might be based on false assumptions. So, if one aims to evaluate \ac{SA} for
-sustainability impacts at the earliest phase — without relying on researcher-assisted field
-studies or dedicated software architects — these challenges need be addressed.
+This highlights that evaluating sustainability trade-offs requires extensive knowledge of how
+specific technological choices (e.g., programming languages, frameworks, database paradigms, or
+architectural patterns) support or degrade particular \acp{QA}. Because small and medium-sized
+development companies frequently lack experienced software architects~\cite{marinho_et_al_2021},
+conducting sustainability evaluations without guidance risks reaching dead ends or relying on
+unfounded assumptions. Consequently, enabling sustainability impact evaluation of \ac{SA} in the
+earliest phase---without relying on researcher-assisted field studies or dedicated software
+architects---requires addressing these challenges.
 
-\subsection{Objectives of a solution}
+
+\subsection{Objectives of a Solution}
 \label{sec:objectives}
-To overcome these limitations, an approach must fulfill five core objectives derived from the
+To overcome these limitations, a solution must fulfill five core objectives derived from the
 previously identified problems:
 
 \begin{enumerate}[itemsep=0pt]
-    \item \textit{partly automate the procedure}: The solution should partly automate 4-dimensional
-    sustainability assessment by calculating sustainability scores for the user and visualizing
-    dimensional trade-offs and synergies.
+    \item \textit{Partly automating the procedure}: The solution should partially automate
+    four-dimensional sustainability assessment by calculating sustainability scores for the user
+    and visualizing dimensional trade-offs and synergies. A solution needs to gather as much
+    information as needed, but with as little effort for the user as possible.
 
-    \item \textit{Integrating a standardized \ac{QA} baseline}: Instead of relying on ad-hoc or
+    \item \textit{Integrating a standardized \ac{QA} baseline}: Rather than relying on ad hoc or
     case-specific \ac{QA} selection~\cite{lago_et_al_2024}, the solution should provide a
-    standardized, consolidated baseline of \acp{QA} grounded in recognized standards like ISO/IEC
-    25010~\cite{iso25010_2023}, but also taking into account social, environmental and economic
+    standardized, consolidated taxonomy of \acp{QA} grounded in recognized standards such as
+    ISO/IEC 25010~\cite{iso25010_2023}, while also covering social, environmental, and economic
     \acp{QA}.
 
     \item \textit{Dynamically capturing stakeholder priorities}: Because risk and importance
     profiles vary across individual projects and organizations, the solution must dynamically
-    capture project-specific stakeholder preferences and risk profiles to enable for tailored
+    capture project-specific stakeholder preferences and risk profiles to enable tailored
     sustainability evaluations.
 
     \item \textit{Bridging requirements with concrete design concepts and technologies}: Evaluating
@@ -116,128 +121,156 @@ previously identified problems:
     options to capture sustainability trade-offs accurately.
 
     \item \textit{Enabling autonomous evaluation for all}: To support small and medium-sized
-    development teams that often lack dedicated software architects~\cite{marinho_et_al_2021} and/or
-    researchers guidance, a solution should be accessible and usable to all practitioners.
+    development teams that often lack dedicated software architects~\cite{marinho_et_al_2021} or
+    researcher guidance, the solution should be accessible and usable by all practitioners.
 \end{enumerate}
 
-Consequently, one can boil down those objectives to one superordinate goal: Designing and
-implementing a (semi)-automated and accessible \ac{SA} decision-support mechanism to assist
-4-dimensional sustainability evaluation in the software engineering practice without relying on
-software architects or researchers directly and minimizing manual labor overhead. A \ac{RS} offers
-a possible design template to meet these requirements.
+These five objectives can be consolidated into one overarching goal: designing and implementing a
+(semi-)automated and accessible \ac{SA} decision-support mechanism that facilitates
+four-dimensional sustainability evaluation in software engineering practice without direct reliance
+on software architects or researchers, while minimizing manual overhead. A \ac{RS} offers a
+suitable architectural paradigm to meet these requirements.
 
-While \acp{RS} are commonly associated with e-commerce applications (such as recommending movies on
-Netflix or books on Amazon), their range of possible applications extends much further. Generally
-speaking, they are built on two core principles: personalizing suggestions to a specific user and
-supporting them in selecting among discrete options~\cite{burke_et_al_2011}. However, the
-underlying objectives differ fundamentally depending on the domain. In e-commerce, recommendations
-primarily serve the vendor's goal of profit maximization by stimulating customer interest and
-purchase intent, which does not necessarily align with the customer's best interest.
+Although \acp{RS} are most commonly associated with e-commerce applications (such as recommending
+movies on Netflix or books on Amazon), their range of applications extends much further. In
+general, they rest on two core principles: personalizing suggestions to a specific user and
+supporting users in selecting among discrete options~\cite{burke_et_al_2011}. However, the
+underlying objectives differ fundamentally by domain. In e-commerce, recommendations primarily
+serve the vendor's goal of profit maximization by stimulating customer interest and purchase
+intent, which does not necessarily align with the customer's best interest.
 
-Conversely, in software engineering, the objective is to identify the optimal technical solution
-under given project constraints. Consequently, while early \acp{RS} definitions focused primarily
-on collaborative filtering~\cite{resnick_&_varian_1997}, the software engineering community has
-increasingly adopted knowledge-based and constraint-based
+Conversely, in software engineering, the objective is to identify the most suitable technical
+solution under given project constraints. Consequently, while early \ac{RS} definitions focused
+primarily on collaborative filtering~\cite{resnick_&_varian_1997}, the software engineering
+community has increasingly adopted knowledge-based and constraint-based
 approaches~\cite{brandner_&_weinreich_2019, felfernig_et_al_2023, roher_&_richardson_2013,
-marinho_et_al_2021}. Overall, the application domain—and the specific goal it pursues—strongly
-dictates the choice of \ac{RS} paradigm, leading to a wide diversity among existing
+marinho_et_al_2021}. Overall, the application domain---and the specific goal it pursues---strongly
+dictates the choice of \ac{RS} paradigm, resulting in wide diversity among existing
 systems~\cite{burke_et_al_2011}.
 
 A \ac{KBRS} provides a well-established paradigm for operationalizing this thesis. Unlike
 collaborative filtering approaches, \acp{KBRS} do not rely on historical user data and therefore
-avoid the \textit{cold-start} problem - which describes a lack of accuracy or noise in
-recommendations when a user has no prior interaction history~\cite{burke_et_al_2011}. Instead, they
-leverage explicit domain rules, decision models, and user constraints to map user preferences
-directly onto structured solution spaces. Specifically, Burke et al.~\cite{burke_et_al_2011}
-identify three core types of knowledge that these systems combine to generate recommendations:
-general knowledge about the user base, individual context regarding the specific user, and
-descriptive or deeper semantic knowledge about the items being recommended.
+avoid the \textit{cold-start} problem---a lack of accuracy or elevated noise in recommendations
+when a user has no prior interaction history~\cite{burke_et_al_2011}. Instead, they leverage
+explicit domain rules, decision models, and user constraints to map user preferences directly onto
+structured solution spaces. Specifically, Burke et al.~\cite{burke_et_al_2011} identify three core
+types of knowledge that these systems combine to generate recommendations: general knowledge about
+the user base, individual context regarding the specific user, and descriptive or deeper semantic
+knowledge about the items being recommended.
 
-In \ac{SA}-research literature, several hybrid approaches, which combine knowledge based as well as
-other forms like content based or collaborative filtering, have been developed to support
-architectural decision making:
+In the \ac{SA} research literature, several hybrid approaches combining knowledge-based techniques
+with other paradigms, such as content-based or collaborative filtering, have been developed to
+support architectural decision-making:
 
 \begin{itemize}[itemsep=0pt]
     \item \textbf{Archify} by Marinho et al.~\cite{marinho_et_al_2021}: Implements a wizard-style
-    interface featuring 12 questions about quality concerns with architectural decisions associated
-    to their answers. After answering, it uses a \ac{KB} to recommend architectural styles,
-    tactics, and technologies to the user. Although, this paper is a pre-print only and not peer
-    reviewed.
+    interface featuring 12 questions about quality concerns, with architectural decisions
+    associated with each answer. Based on the responses, it uses a \ac{KB} to recommend
+    architectural styles, tactics, and technologies to the user. However, this work is a preprint
+    and has not been peer-reviewed.
 
     \item \textbf{AKB Recommender} by Brandner \& Weinreich~\cite{brandner_&_weinreich_2019}:
-    Combines decision models for specific design spaces (e.g. microservices) with architectural
+    Combines decision models for specific design spaces (e.g., microservices) with architectural
     profiles to recommend design areas and design options based on quality drivers.
 
     \item \textbf{AMELIE} by Bhat et al.~\cite{bhat_et_al_2017}: Leverages cross-domain ontologies
     (such as DBpedia via SPARQL lookups) to automatically annotate architectural elements and
     recommend alternative software solutions and design patterns inside architectural documents in
-    form of a MS Word add-in.
+    the form of an MS Word add-in.
 
     \item \textbf{RASARS} by Nazeer et al.~\cite{nazeer_et_al_2026}: Uses \ac{NLP} and supervised
     \ac{ML} on software requirement specification documents to extract non-functional requirements
-    and recommend the best fitting architectural patterns supporting those requirements.
+    and recommend the best-fitting architectural patterns supporting those requirements.
 
-    \item Müller et al.~\cite{mueller_et_al_2011} propose a question-driven, knowledge-based method
-    for systematically recommending \ac{SA} alternatives, utilizing a Semantic MediaWiki \ac{KB}
-    that links architectural patterns to rated questions reflecting system requirements and
-    environmental constraints.
+    \item \textbf{Müller et al.}~\cite{mueller_et_al_2011}: Propose a question-driven,
+    knowledge-based method for systematically recommending \ac{SA} alternatives, utilizing a
+    Semantic MediaWiki \ac{KB} that links architectural patterns to rated questions reflecting
+    system requirements and environmental constraints.
 \end{itemize}
 
-While architectural \acp{RS} like \textit{Archify}~\cite{marinho_et_al_2021} or the earlier
-approach by Müller et al.~\cite{mueller_et_al_2011} successfully demonstrate that they can enable
-non-expert developers or stakeholders to make architectural decisions based solely on their
-requirements, none of the existing tools incorporate sustainability as a non-functional quality
-measured in four dimensions. To date, the only work attempting to introduce a sustainability-aware
-\ac{RS} in the literature - to the best of my knowledge - was proposed by Roher \&
+While architectural \acp{RS} such as \textit{Archify}~\cite{marinho_et_al_2021} and the earlier
+approach by Müller et al.~\cite{mueller_et_al_2011} demonstrate that non-expert developers and
+stakeholders can be enabled to make architectural decisions based solely on their requirements,
+none of these tools incorporate sustainability as a non-functional quality measured across four
+dimensions. To date, the only work attempting to introduce a sustainability-aware \ac{RS} in the
+literature---to the best of the author's knowledge---was proposed by Roher \&
 Richardson~\cite{roher_&_richardson_2013}. However, their approach operates strictly at the
-requirement level without comparing concrete design decisions or evaluating tactics and technology
-options.
+requirements level without comparing concrete design decisions or evaluating architectural tactics
+and technology options.
 
 Furthermore, their work remained a conceptual proposal that was never implemented or released as a
-usable software product. Nevertheless, its focus is predominantly on environmental aspects rather
-than a holistic 4-dimensional sustainability perspective, and therefore lacked any form of
-trade-off evaluation between those dimensions. Formalizing a literature-grounded architectural
-\ac{KB} linked to the \ac{SAF}'s \ac{SQModel} and operationalizing it in a \ac{KBRS} prototype
-directly addresses this gap.
+usable software product. Moreover, its focus was predominantly on environmental aspects rather than
+on a holistic four-dimensional sustainability perspective, and it therefore lacked any form of
+trade-off evaluation across those dimensions. Formalizing a literature-grounded architectural
+\ac{KB} linked to the \ac{SAF}'s reusable \ac{SQModel}'s \acp{QA} and operationalizing it in a
+\ac{KBRS} prototype to make sustainable architectural recommendations directly addresses this
+research gap.
 
-\subsection{Research questions}
+\subsection{Research Questions}
 \label{sec:research_questions}
-To address the problems established in the last section, the \textbf{Main Research Question (MRQ)}
-for the master's thesis will be:
+To address the problems established in \Cref{sec:problem_identification}, the \textbf{Main Research
+Question (MRQ)} of this master's thesis is defined as follows:
 
 \begin{description}
     \item[\textbf{MRQ:}] \textit{How can a \acf{KBRS} systematically support software practitioners
-    in selecting architectural design decisions that optimize 4-dimensional sustainability?}
+    in selecting architectural design decisions that optimize four-dimensional sustainability?}
 \end{description}
 
-This MRQ is broken down into three focused \textbf{Sub Research Questions (SRQs)} covering the
-architectural knowledge formalization, the recommendation logic, and the validation of both:
+This MRQ is broken down into three sequential \textbf{Sub Research Questions (SRQs)} covering
+architectural knowledge formalization, recommendation logic, and systematic evaluation:
 
 \begin{description}
     \item[\textbf{SRQ 1:}] \textit{Which sources of knowledge are suitable for systematically
-    linking specific architectural measures to the 4-dimensional \acfp{QA} of the reusable
+    linking specific architectural measures to the four-dimensional \acfp{QA} of the reusable
     \acf{SQModel} from the \acf{SAF}?}
 \end{description}
 
-This includes some of the problems we identified earlier by putting several question into one
-logical category. In order to answer this SRQ, its necessary to know how a risk- and
-importance-based prioritization of a fixed set of \acp{QA} can be interactively elicited by
-stakeholders using the \ac{RS}. More in general, it can be described as: How or to what extent can
-4-dimensional sustainability be regarded by a RS to support sustainability assessment?
+SRQ~1 addresses the foundational knowledge engineering challenge of the \ac{KBRS}. Because
+sustainability trade-offs cannot be evaluated solely at the level of abstract requirements alone, 
+answering this question requires identifying suitable and reliable \ac{SA} literature as well as 
+dynamic technology sources that capture how specific design spaces, design options, and technologies
+influence specific \acp{QA}. It further concerns establishing a standardized, consolidated baseline 
+taxonomy of \acp{QA}---grounded in ISO/IEC~25010 and the \ac{SAF}'s reusable \ac{SQModel}---so that 
+impacts across all four sustainability dimensions can be modeled traceably and consistently within 
+an explicitly bounded \ac{KB}.
+
+While SRQ~1 establishes \textit{what} architectural and sustainability knowledge must be captured
+and structured in the \ac{KB}, static domain knowledge alone cannot yield project-specific
+guidance. Because stakeholder priorities, risk profiles, and architectural constraints vary across
+projects, turning the formalized \ac{KB} into an actual decision support system requires an 
+interactive mechanism that links user context with the modeled impact ratings. This shifts the focus 
+from knowledge representation to the recommendation logic itself:
 
 \begin{description}
-    \item[\textbf{SRQ 2:}] \textit{How can architectural knowledge, \acf{QA} prioritization and
-    sustainability impact ratings be combined into a knowledge-based recommendation algorithm,
-    which favors the least possible amount of sustainability trade-offs?}
+    \item[\textbf{SRQ 2:}] \textit{How can architectural knowledge, \acf{QA} prioritization, and
+    sustainability impact ratings be combined into a knowledge-based recommendation algorithm that
+    favors the fewest possible sustainability trade-offs?}
 \end{description}
 
-Third and final, its also crucial to ask the question, how to measure if the final outcome does
-what it was intended to:
+SRQ~2 focuses on operationalizing the \ac{KB} within an interactive recommendation workflow that
+practitioners can use autonomously without researcher-moderated workshops while also being more 
+usable and less time consuming than filling out templates by following a checklist. Specifically, it
+investigates how project context and variable risk- and importance-based \ac{QA} prioritizations
+can be elicited with minimal user effort, and how those weights can be combined with modeled impact
+ratings---such as through \ac{SIS}-based scoring---to filter relevant design spaces, rank competing
+design options, and transparently surface inter- and intra-dimensional sustainability trade-offs 
+and synergies.
+
+Finally, constructing a formalized \ac{KB} and recommendation algorithm is only meaningful if the
+resulting recommendations can be shown to be accurate, deterministic, and plausible in realistic
+architectural contexts:
 
 \begin{description}
     \item[\textbf{SRQ 3:}] \textit{How can the internal consistency and external validity of the
     architectural recommendations generated by the \acf{KBRS} be systematically evaluated?}
 \end{description}
+
+SRQ~3 addresses the twofold validation challenge of an architectural \ac{KBRS} operating within a
+bounded knowledge scope. On the one hand, it examines how \textit{internal consistency} of 
+recommendations with the internal \ac{KB} can be tested systematically. On the other hand,
+it explores how \textit{external validity} can be assessed by benchmarking the system's outputs
+against published, researcher-guided \ac{SAF} case studies to evaluate alignment with
+expert-driven sustainability assessments.
 
 \subsection{Thesis Structure}
 \label{sec:thesis_structure}
@@ -246,7 +279,7 @@ eight subsequent sections that progress from methodological and theoretical foun
 artifact construction to empirical evaluation.
 
 \Cref{sec:research_approach} introduces the research approach by detailing the \ac{DSRP}
-methodology, the bounded scoping of architectural knowledge sources, and the two-part evaluation
+methodology, the bounded scoping of architectural knowledge sources, and the twofold evaluation
 strategy. \Cref{sec:conceptual_background} establishes the conceptual background and related work
 along two strands mirroring the research questions: four-dimensional sustainability assessment for
 \ac{SA} (with a focus on the \ac{SAF} and its instruments) and existing \acp{RS} for \ac{SA}.
@@ -258,9 +291,9 @@ model, the filtering, \ac{SIS}-based scoring, and sustainability trade-off analy
 well as the prototype's architecture and implementation.
 
 To validate the resulting \ac{KBRS} artifact, \Cref{sec:demonstration} demonstrates its practical
-workflow through an exemplary end-to-end use-case scenario. \Cref{sec:evaluation} evaluates the
-system with respect to both internal consistency---via deterministic automated unit tests---and
-external validity by benchmarking its recommendations against documented \ac{SAF} case studies.
+workflow through an exemplary use-case scenario. \Cref{sec:evaluation} evaluates the system with
+respect to both internal consistency---via deterministic automated component tests---and external
+validity by benchmarking its recommendations against documented \ac{SAF} case studies.
 \Cref{sec:discussion} synthesizes and interprets these findings in light of the MRQ and SRQs while
 critically reflecting on threats to validity and limitations. Finally, \Cref{sec:conclusion}
 concludes the thesis by summarizing its core contributions and outlining directions for future
