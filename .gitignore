@@ -3,6 +3,9 @@ latex/build/
 latex/aux/
 latex/out/
 
+# References
+references/
+
 # Stray LaTeX auxiliary / temporary files
 *.aux
 *.bbl
@@ -45,3 +48,8 @@ _minted*/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Other
+supervisor_questions.md
+masterarbeit_proposal.pdf
+timeline.md

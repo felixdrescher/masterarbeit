@@ -87,5 +87,16 @@
   ],
   "latex-workshop.view.pdf.viewer": "tab",
   "latex-workshop.synctex.afterBuild.enabled": false,
-  "latex-workshop.latex.rootFile.useSubFile": false
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.linting.chktex.exec.args": [
+    "-wall",
+    "-n22",
+    "-n24",
+    "-n30",
+    "-e16",
+    "-q"
+  ],
+  "files.associations": {
+    "*.bbl": "plaintext"
+  }
 }
