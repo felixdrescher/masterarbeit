@@ -6,13 +6,24 @@
 
 \subsection{Motivation}
 \label{sec:motivation}
-Modern society increasingly relies on complex, large-scale, software-intensive systems operating in
-environments characterized by continuous change and constant
-availability~\cite{venters_et_al_2023}. This reliance is accompanied by higher memory and CPU
-usage~\cite{venters_et_al_2018} and is further accelerated by the growing demand to integrate
-\ac{AI} and \acp{LLM} into such systems, substantially increasing their sustainability
-impact~\cite{cruz_et_al_2025}---from high data center energy demands to hardware depletion and
-carbon emissions~\cite{funke_&_lago_2025, lago_et_al_2024}.
+\begin{quote}
+    \textit{\enquote{Software in particular plays a central role in sustainability. It can push us
+    towards growing consumption of resources, growing inequality in society, and lack of individual
+    self-worth. But it can also create communities and enable thriving of individual freedom,
+    democratic processes, and resource conservation.}}
+    \par\vspace{0.3em}\hfill --- Becker et al., \textit{The Karlskrona
+    Manifesto}~\cite{becker_et_al_2015}
+\end{quote}
+
+Written more than a decade ago in the Karlskrona Manifesto---one of the most influential
+foundational works on sustainability in software engineering---this observation is more relevant 
+today than ever. Modern society increasingly relies on complex, large-scale, software-intensive 
+systems operating in environments characterized by continuous change and constant availability
+~\cite{venters_et_al_2023}. This reliance is accompanied by higher memory and CPU usage
+~\cite{venters_et_al_2018} and is further accelerated by the growing demand to integrate \ac{AI} and
+\acp{LLM} into such systems, substantially increasing their sustainability impact
+~\cite{cruz_et_al_2025}---from high data center energy demands to hardware depletion and carbon 
+emissions~\cite{funke_&_lago_2025, lago_et_al_2025}.
 
 Concurrently, software companies face mounting regulatory pressure, including the European Union's
 Corporate Sustainability Reporting Directive (CSRD), the Energy Efficiency Directive for Data
@@ -20,7 +31,7 @@ Centers, and the EU AI Act, which mandate that organizations evaluate, report, a
 optimize the sustainability footprint of their software systems~\cite{hummel_&_jobst_2024,
 funke_&_lago_2025, eu_ai_act_2024}. As a result, incorporating sustainability into software
 engineering is no longer an optional consideration, but a critical imperative for the long-term
-existence of software products~\cite{lago_et_al_2024}.
+existence of software products~\cite{lago_et_al_2025}.
 
 To address this imperative, researchers argue that sustainability---defined as the
 \enquote{capacity to endure} and to \enquote{preserve the function of a system over an extended
@@ -31,7 +42,7 @@ supported or undermined by conventional \acp{QA} such as scalability or
 availability~\cite{lago_et_al_2015}.
 
 To operationalize this four-dimensional perspective during the \ac{SA} phase, Lago and colleagues
-developed the \ac{SAF}-Toolkit~\cite{lago_et_al_2024}, which combines qualitative and quantitative
+developed the \ac{SAF}-Toolkit~\cite{lago_et_al_2025}, which combines qualitative and quantitative
 instruments to map design concerns, categorize them into common \acp{QA}, and capture inter- and
 intra-dimensional trade-offs between the four sustainability dimensions across alternative design
 choices or scenarios. Complementing these instruments, the \ac{SIS} applies a risk- and
@@ -42,10 +53,10 @@ positive or negative effects across economic, environmental, and social sustaina
 
 Furthermore, the literature advocates focusing the evaluation of software sustainability impacts on
 \ac{SA} in its earliest phases, rather than addressing the problem at the implementation level
-(e.g., programming) later in the software life cycle~\cite{roher_&_richardson_2013, lago_et_al_2024,
+(e.g., programming) later in the software life cycle~\cite{roher_&_richardson_2013, lago_et_al_2025,
 heldal_et_al_2023, andrikopoulos_et_al_2022}. However, existing work on the \ac{SAF} focuses
 primarily on specific, ongoing industrial projects in which researchers directly guide software
-architects through the processes and tools of the \ac{SAF}~\cite{lago_et_al_2024,
+architects through the processes and tools of the \ac{SAF}~\cite{lago_et_al_2025,
 fatima_et_al_2024, fatima_et_al_2025, funke_&_lago_2025}. When applying these tools to more general
 problems---such as evaluating reference architectures for sustainability or selecting an \ac{SA}
 for new software that is as sustainable as possible from the outset---several challenges emerge.
@@ -54,14 +65,14 @@ for new software that is as sustainable as possible from the outset---several ch
 \subsection{Problem Identification}
 \label{sec:problem_identification}
 First, although the tools of the \ac{SAF} include checklists and other guiding instruments that
-have proven helpful to some practitioners~\cite{lago_et_al_2024}, manually completing Excel
+have proven helpful to some practitioners~\cite{lago_et_al_2025}, manually completing Excel
 spreadsheets, refining diagrams, and calculating and comparing scores across numerous design
 decisions could deter other practitioners under tight time constraints. Not only does the time
 invested in sustainability assessment divert effort from other tasks, but it also increases project
 costs.
 
 Second, while the \ac{SAF}-Toolkit provides a reusable \ac{SQModel} grounded in ISO/IEC
-25010~\cite{iso25010_2023} and empirical case studies~\cite{lago_et_al_2024}, individual studies by
+25010~\cite{iso25010_2023} and empirical case studies~\cite{lago_et_al_2025}, individual studies by
 Lago and colleagues frequently adapt their set of \acp{QA} in an ad hoc, project-specific manner. To
 enable repeatable and comparable architectural recommendations, a fixed baseline taxonomy of
 \acp{QA}---explicitly mapped to all four sustainability dimensions---is required, from which
@@ -105,7 +116,7 @@ previously identified problems:
     information as needed, but with as little effort for the user as possible.
 
     \item \textit{Integrating a standardized \ac{QA} baseline}: Rather than relying on ad hoc or
-    case-specific \ac{QA} selection~\cite{lago_et_al_2024}, the solution should provide a
+    case-specific \ac{QA} selection~\cite{lago_et_al_2025}, the solution should provide a
     standardized, consolidated taxonomy of \acp{QA} grounded in recognized standards such as
     ISO/IEC 25010~\cite{iso25010_2023}, while also covering social, environmental, and economic
     \acp{QA}.
