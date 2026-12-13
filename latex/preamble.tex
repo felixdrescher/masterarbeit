@@ -1,8 +1,7 @@
 %*******************************************************************************
 % preamble.tex — Packages, Layout Extensions, and Custom Macros
 % Layered cleanly on top of SEpaper.cls (which already loads scrartcl,
-% palatino, geometry, babel, inputenc, fontenc, titling, booktabs, xcolor,
-% and biblatex).
+% palatino, geometry, babel, inputenc, fontenc, titling, booktabs, and xcolor).
 %*******************************************************************************
 
 % --- Graphics & Figures -------------------------------------------------------
@@ -26,6 +25,19 @@
 \usepackage{microtype}
 \usepackage{csquotes}
 \usepackage{enumitem}
+
+% --- Bibliography (BibLaTeX + Biber, IEEE Numeric Style) ----------------------
+% Loaded here instead of SEpaper.cls's `biblatex` option (which hardcodes
+% `style=alphabetic`), keeping the official SEpaper.cls unmodified.
+\usepackage[
+  backend=biber,
+  style=ieee,
+  isbn=true,
+  doi=true,
+  url=true
+]{biblatex}
+\addbibresource{references.bib}
+\renewcommand{\addreferences}{\printbibliography}
 
 % --- Tables (booktabs already loaded by SEpaper.cls) --------------------------
 \usepackage{array}

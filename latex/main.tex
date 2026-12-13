@@ -7,8 +7,9 @@
 %   palatino         : Recommended chair font
 %   twoside          : Two-sided layout (add `binding` for 8mm binding offset)
 %   english          : English language (title page, headings, statement)
-%   biblatex         : BibLaTeX + Biber with alphabetic style (uses references.bib)
-\documentclass[student,master,palatino,twoside,english,biblatex]{SEpaper}
+%   (Note: BibLaTeX + Biber with IEEE numeric style is loaded in preamble.tex
+%   instead of the `biblatex` class option, which hardcodes `style=alphabetic`.)
+\documentclass[student,master,palatino,twoside,english]{SEpaper}
 
 % --- Packages, Styling & Custom Macros ----------------------------------------
 \input{preamble}
@@ -54,7 +55,7 @@
 \include{chapters/09_conclusion}
 
 % --- Bibliography -------------------------------------------------------------
-% Managed by SEpaper.cls (\printbibliography using references.bib)
+% Configured in preamble.tex (BibLaTeX + Biber, IEEE numeric style, references.bib)
 \cleardoublepage
 \addreferences
 
